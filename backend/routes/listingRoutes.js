@@ -1,0 +1,12 @@
+import { Router } from 'express';
+import { create, feed, getOne, mine, parse, remove, update } from '../controllers/listingController.js';
+import { authenticate, authorize } from '../middleware/auth.js';
+const router = Router();
+router.post('/parse', authenticate, authorize('donor'), parse);
+router.get('/my-listings', authenticate, authorize('donor'), mine);
+router.post('/', authenticate, authorize('donor'), create);
+router.get('/', feed);
+router.get('/:id', getOne);
+router.put('/:id', authenticate, authorize('donor'), update);
+router.delete('/:id', authenticate, authorize('donor'), remove);
+export default router;
